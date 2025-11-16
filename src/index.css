@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Primary Backgrounds - Near-black with warm tint */
+    --background: 15 8% 4%;  /* #0E0A0A - Warm near-black */
+    --foreground: 0 0% 96%;  /* #F5F5F5 - Soft white */
+
+    /* Surface / Cards - Slightly lighter warm blacks */
+    --card: 15 12% 6%;  /* #120F0F - Warm card background */
+    --card-foreground: 0 0% 96%;  /* #F5F5F5 */
+
+    --popover: 15 12% 6%;  /* #120F0F */
+    --popover-foreground: 0 0% 96%;  /* #F5F5F5 */
+
+    /* Warm Orange Accent - Cinematic glow */
+    --primary: 25 100% 50%;  /* #FF6600 - Warm orange */
+    --primary-foreground: 0 0% 96%;
+
+    /* Secondary surfaces with warm tint */
+    --secondary: 15 10% 8%;  /* #161212 - Slightly lighter warm surface */
+    --secondary-foreground: 0 0% 96%;
+
+    /* Muted text hierarchy */
+    --muted: 15 10% 8%;  /* #161212 */
+    --muted-foreground: 0 0% 63%;  /* #A1A1A1 - Muted gray */
+
+    /* Accent matching primary */
+    --accent: 25 100% 50%;  /* #FF6600 */
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 96%;
+
+    /* Borders with warm tint */
+    --border: 15 8% 12%;  /* #201D1D - Warm border */
+    --input: 15 8% 12%;  /* #201D1D */
+    --ring: 25 100% 50%;  /* #FF6600 - Orange focus ring */
+
+    --radius: 0.75rem;
+
+    /* Warm gradients with reddish tints */
+    --gradient-hero: linear-gradient(180deg, hsl(15 60% 25%) 0%, hsl(25 100% 50%) 50%, hsl(35 90% 55%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(15 12% 6%) 0%, hsl(15 8% 4%) 100%);
+    
+    /* Hover states with warm orange variations */
+    --accent-hover: 25 100% 60%;  /* Lighter orange on hover */
+    --link-hover-bg: 25 100% 50% / 0.1;  /* Warm orange with transparency */
+    
+    /* Additional warm tones for shadows and subtle effects */
+    --warm-shadow: 15 20% 3%;  /* #0B0909 - Warm shadow */
+    --warm-highlight: 25 100% 55%;  /* #FF7A1A - Bright warm highlight */
+  }
+}
+
+@layer base {
+  /* Scoped border utility: apply border where intended instead of globally.
+     This avoids unexpected side-effects from applying border colors to every element. */
+  .bd {
+    @apply border border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Ensure no global margins or padding interfere with full-bleed */
+  * {
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* Full-bleed utility classes */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+  
+  /* Enhanced section spacing for aesthetic layout */
+  .section-spacing {
+    padding-top: clamp(6rem, 10vw, 12rem);
+    padding-bottom: clamp(6rem, 10vw, 12rem);
+  }
+
+  /* Animated gradient text with glow effects */
+  .gradient-glow-title {
+    background: linear-gradient(45deg, #FF6B00, #FF8C42, #FFB366, #FF6B00);
+    background-size: 400% 400%;
+    animation: gradientShift 4s ease-in-out infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.3));
+  }
+
+  .gradient-glow-subtitle {
+    background: linear-gradient(90deg, #FFB366, #FFFFFF, #FFB366);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease-in-out infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  /* Immersive backgrounds */
+  .immersive-bg {
+    position: relative;
+    isolation: isolate;
+  }
+  
+  .immersive-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    z-index: -1;
+  }
+  
+  /* Cinematic hero gradient */
+  .hero-gradient {
+    background: linear-gradient(135deg, #FF6600 0%, #8B1E00 50%, #0A0A0A 100%);
+  }
+  
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Skip link visible on keyboard focus */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  .skip-link:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 1rem;
+    padding: 0.5rem 1rem;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    border-radius: 0.375rem;
+    z-index: 1000;
+  }
+
+  /* Visible focus outlines for keyboard users */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Define sidebar variables with warm dark theme */
+:root {
+  --sidebar-background: 15 12% 6%;  /* #120F0F - Warm sidebar background */
+  --sidebar-foreground: 0 0% 96%;  /* #F5F5F5 - Soft white text */
+  --sidebar-primary: 25 100% 50%;  /* #FF6600 - Warm orange */
+  --sidebar-primary-foreground: 0 0% 96%;
+  --sidebar-accent: 25 100% 50%;  /* #FF6600 - Warm orange accent */
+  --sidebar-accent-foreground: 0 0% 96%;
+  --sidebar-border: 15 8% 12%;  /* #201D1D - Warm border */
+  --sidebar-ring: 25 100% 50%;  /* #FF6600 - Warm orange focus ring */
+}
