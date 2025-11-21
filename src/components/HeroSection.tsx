@@ -38,7 +38,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-[90vh] w-full overflow-hidden">
+    <section id="home" className="relative min-h-[60vh] md:min-h-[90vh] w-full overflow-hidden">
       {/* Background Image with Parallax */}
       <motion.img
         src={heroSilhouette}
@@ -69,7 +69,7 @@ const HeroSection = () => {
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center min-h-[60vh]">
             {/* Left: intro and title */}
-            <div className="col-span-1 md:col-span-7 flex flex-col items-start">
+            <div className="col-span-1 md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left">
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -83,7 +83,7 @@ const HeroSection = () => {
                 initial={{ opacity: 0, y: reduced ? 0 : 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="font-extrabold tracking-tight leading-[1.05] text-[3rem] sm:text-[4rem] md:text-[5rem] lg:text-[6rem] text-left"
+                className="font-extrabold tracking-tight leading-[1.05] text-[2.25rem] sm:text-[3rem] md:text-[5rem] lg:text-[6rem] text-center md:text-left"
                 style={{ fontFamily: 'Inter, system-ui, sans-serif', y: headlineY }}
               >
                 I build intelligent systems
@@ -102,7 +102,7 @@ const HeroSection = () => {
                     animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
                     exit={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
                     transition={{ duration: reduced ? 0 : 0.45, ease: "easeOut" }}
-                    className="flex items-center gap-3"
+                    className="flex items-center gap-3 justify-center md:justify-start"
                     style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
                   >
                     {/* accent marker */}
@@ -112,17 +112,13 @@ const HeroSection = () => {
                     />
 
                     {/* gradient text that matches the theme */}
-                    <span className="block text-2xl sm:text-3xl md:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-[#FF6B00] via-orange-300 to-yellow-300">
+                    <span className="block text-xl sm:text-2xl md:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-[#FF6B00] via-orange-300 to-yellow-300">
                       {roles[roleIndex]}
                     </span>
                   </motion.div>
                 </AnimatePresence>
               </div>
-            </div>
 
-            {/* Right: Simple & Elegant Elements */}
-            <div className="col-span-1 md:col-span-5 flex flex-col items-end justify-end relative h-full">
-              
               {/* Professional Statement */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -144,13 +140,14 @@ const HeroSection = () => {
               </motion.div>
 
               {/* Mobile Version - Centered Below Main Content */}
+              {/* Mobile professional statement removed (hidden) to avoid overlap on compact screens */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.8 }}
-                className="md:hidden mt-8 mb-20 text-center max-w-xs mx-auto"
+                className="hidden"
               >
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <p className="text-lg font-medium text-white leading-tight">
                     Crafting Things 
                     <span className="block text-[#FF6B00] font-semibold">People Want to Use</span>
@@ -202,43 +199,7 @@ const HeroSection = () => {
                 </div>
               </motion.div>
 
-              {/* Scroll Indicator - Mobile (compact) */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 1.4 }}
-                className="md:hidden absolute bottom-4 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 z-10"
-              >
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => smoothScrollTo("about")}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-                      e.preventDefault();
-                      smoothScrollTo("about");
-                    }
-                  }}
-                  aria-label="Explore - scroll to About"
-                  className="flex flex-col items-center space-y-1 cursor-pointer"
-                >
-                  <div className="w-8 h-8 rounded-full border border-white/8 bg-white/3 flex items-center justify-center">
-                    <motion.svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      animate={{ y: [0, 5, 0] }}
-                      transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-                      aria-hidden="true"
-                    >
-                      <path d="M6 9l6 6 6-6" stroke="#FF6B00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </motion.svg>
-                  </div>
-                  <span className="text-xs text-gray-300 font-medium tracking-widest uppercase">Explore</span>
-                </div>
-              </motion.div>
+              {/* scroll mobile: moved to flow-based control below */}
 
               {/* Subtle Floating Orbs - Desktop Only */}
               <motion.div
@@ -268,6 +229,44 @@ const HeroSection = () => {
               />
             </div>
           </div>
+
+          {/* Mobile Explore control (centered, flow-based) */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.0 }}
+            className="md:hidden mt-6 flex flex-col items-center space-y-1 z-30"
+          >
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => smoothScrollTo("about")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                  e.preventDefault();
+                  smoothScrollTo("about");
+                }
+              }}
+              aria-label="Explore - scroll to About"
+              className="flex flex-col items-center space-y-1 cursor-pointer"
+            >
+              <div className="w-8 h-8 rounded-full border border-white/12 bg-white/6 backdrop-blur-sm flex items-center justify-center shadow-sm">
+                <motion.svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  animate={{ y: [0, 5, 0] }}
+                  transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" stroke="#FF6B00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </motion.svg>
+              </div>
+              <span className="text-[10px] text-gray-300 font-medium tracking-widest uppercase">Explore</span>
+            </div>
+          </motion.div>
 
           {/* Extra bottom padding for separation */}
           <div className="pb-24" />
